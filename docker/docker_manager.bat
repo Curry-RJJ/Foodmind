@@ -1,11 +1,11 @@
 @echo off
 chcp 65001 >nul
-title 在线订餐系统 - Docker管理工具
+title Foodmind - Docker管理工具
 
 :menu
 cls
 echo ╔════════════════════════════════════════════════════════════╗
-echo ║          在线订餐系统 - Docker 一键管理工具              ║
+echo ║             Foodmind - Docker 一键管理工具               ║
 echo ╚════════════════════════════════════════════════════════════╝
 echo.
 echo  [1] 🚀 首次部署（自动配置环境）
@@ -77,13 +77,13 @@ if exist .env (
     (
         echo # Flask配置
         echo FLASK_ENV=production
-        echo SECRET_KEY=meituan-secret-key-2024-%RANDOM%%RANDOM%
+        echo SECRET_KEY=foodmind-secret-key-2024-%RANDOM%%RANDOM%
         echo.
         echo # MySQL配置
         echo MYSQL_ROOT_PASSWORD=root123456
-        echo MYSQL_DATABASE=meituan_waimai
-        echo MYSQL_USER=meituan_user
-        echo MYSQL_PASSWORD=meituan_pass
+        echo MYSQL_DATABASE=foodmind
+        echo MYSQL_USER=foodmind_user
+        echo MYSQL_PASSWORD=foodmind_pass
         echo MYSQL_PORT=3307
         echo.
         echo # Web端口
@@ -272,7 +272,7 @@ if "%adv_choice%"=="7" (
     set backup_file=backup_%date:~0,4%%date:~5,2%%date:~8,2%_%time:~0,2%%time:~3,2%%time:~6,2%.sql
     set backup_file=%backup_file: =0%
     echo 正在备份数据库到 %backup_file%...
-    docker-compose exec -T mysql mysqldump -u root -proot123456 meituan_waimai > %backup_file%
+    docker-compose exec -T mysql mysqldump -u root -proot123456 foodmind > %backup_file%
     echo ✅ 备份完成: %backup_file%
     pause
     goto advanced

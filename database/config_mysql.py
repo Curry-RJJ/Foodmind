@@ -4,14 +4,14 @@ class Config:
     """MySQL数据库配置 - 适配PHPStudy环境"""
     
     # 基础配置
-    SECRET_KEY = os.environ.get('SECRET_KEY') or 'meituan-waimai-secret-key-2024'
+    SECRET_KEY = os.environ.get('SECRET_KEY') or 'foodmind-secret-key-2024'
     
     # MySQL数据库配置（PHPStudy默认配置）
     MYSQL_HOST = os.environ.get('MYSQL_HOST') or 'localhost'
     MYSQL_PORT = os.environ.get('MYSQL_PORT') or 3306
     MYSQL_USER = os.environ.get('MYSQL_USER') or 'root'
     MYSQL_PASSWORD = os.environ.get('MYSQL_PASSWORD') or 'root'  # PHPStudy默认密码
-    MYSQL_DATABASE = os.environ.get('MYSQL_DATABASE') or 'meituan_waimai'
+    MYSQL_DATABASE = os.environ.get('MYSQL_DATABASE') or 'foodmind'
     
     # SQLAlchemy配置
     SQLALCHEMY_DATABASE_URI = (
@@ -45,9 +45,9 @@ class ProductionConfig(Config):
     # 生产环境数据库配置
     MYSQL_HOST = os.environ.get('MYSQL_HOST') or 'localhost'
     MYSQL_PORT = os.environ.get('MYSQL_PORT') or 3306
-    MYSQL_USER = os.environ.get('MYSQL_USER') or 'meituan_user'
+    MYSQL_USER = os.environ.get('MYSQL_USER') or 'foodmind_user'
     MYSQL_PASSWORD = os.environ.get('MYSQL_PASSWORD') or 'your-secure-password'
-    MYSQL_DATABASE = os.environ.get('MYSQL_DATABASE') or 'meituan_waimai'
+    MYSQL_DATABASE = os.environ.get('MYSQL_DATABASE') or 'foodmind'
     
     SQLALCHEMY_DATABASE_URI = (
         f'mysql+pymysql://{MYSQL_USER}:{MYSQL_PASSWORD}@'

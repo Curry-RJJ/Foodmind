@@ -1,10 +1,10 @@
 @echo off
 chcp 65001 >nul
-title 快速启动 - 在线订餐系统
+title Foodmind - 快速启动
 
 echo.
 echo ════════════════════════════════════════════════════════════
-echo              🚀 在线订餐系统 - 快速启动
+echo                🚀 Foodmind - 快速启动
 echo ════════════════════════════════════════════════════════════
 echo.
 
@@ -40,13 +40,13 @@ if not exist .env (
     (
         echo # Flask配置
         echo FLASK_ENV=production
-        echo SECRET_KEY=meituan-secret-key-2024-%RANDOM%%RANDOM%
+        echo SECRET_KEY=foodmind-secret-key-2024-%RANDOM%%RANDOM%
         echo.
         echo # MySQL配置
         echo MYSQL_ROOT_PASSWORD=root123456
-        echo MYSQL_DATABASE=meituan_waimai
-        echo MYSQL_USER=meituan_user
-        echo MYSQL_PASSWORD=meituan_pass
+        echo MYSQL_DATABASE=foodmind
+        echo MYSQL_USER=foodmind_user
+        echo MYSQL_PASSWORD=foodmind_pass
         echo MYSQL_PORT=3307
         echo.
         echo # Web端口

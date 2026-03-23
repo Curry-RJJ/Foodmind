@@ -41,7 +41,7 @@ class ProductionConfig(Config):
     DEBUG = False
     # 生产环境使用MySQL
     SQLALCHEMY_DATABASE_URI = os.environ.get('DATABASE_URL') or \
-        'mysql+pymysql://root:password@localhost:3306/online_ordering'
+        'mysql+pymysql://foodmind_user:foodmind_pass@localhost:3306/foodmind'
     
     # 生产环境数据库连接池优化配置
     SQLALCHEMY_ENGINE_OPTIONS = {

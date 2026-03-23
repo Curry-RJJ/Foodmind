@@ -1,11 +1,11 @@
-# 在线订餐系统 - Docker管理工具 (PowerShell版本)
+# Foodmind - Docker管理工具 (PowerShell版本)
 # 编码设置
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
 function Show-Menu {
     Clear-Host
     Write-Host "╔════════════════════════════════════════════════════════════╗" -ForegroundColor Cyan
-    Write-Host "║          在线订餐系统 - Docker 一键管理工具              ║" -ForegroundColor Cyan
+    Write-Host "║             Foodmind - Docker 一键管理工具               ║" -ForegroundColor Cyan
     Write-Host "╚════════════════════════════════════════════════════════════╝" -ForegroundColor Cyan
     Write-Host ""
     Write-Host " [1] 🚀 首次部署（自动配置环境）" -ForegroundColor Green
@@ -46,13 +46,13 @@ function New-EnvFile {
     $envContent = @"
 # Flask配置
 FLASK_ENV=production
-SECRET_KEY=meituan-secret-key-2024-$(Get-Random -Minimum 10000 -Maximum 99999)
+SECRET_KEY=foodmind-secret-key-2024-$(Get-Random -Minimum 10000 -Maximum 99999)
 
 # MySQL配置
 MYSQL_ROOT_PASSWORD=root123456
-MYSQL_DATABASE=meituan_waimai
-MYSQL_USER=meituan_user
-MYSQL_PASSWORD=meituan_pass
+MYSQL_DATABASE=foodmind
+MYSQL_USER=foodmind_user
+MYSQL_PASSWORD=foodmind_pass
 MYSQL_PORT=3307
 
 # Web端口
@@ -65,7 +65,7 @@ WEB_PORT=5000
 function Start-FirstDeploy {
     Clear-Host
     Write-Host "╔════════════════════════════════════════════════════════════╗" -ForegroundColor Cyan
-    Write-Host "║                      首次部署向导                          ║" -ForegroundColor Cyan
+    Write-Host "║               Foodmind - 首次部署向导                      ║" -ForegroundColor Cyan
     Write-Host "╚════════════════════════════════════════════════════════════╝" -ForegroundColor Cyan
     Write-Host ""
 
@@ -287,7 +287,7 @@ function Show-AdvancedMenu {
                 $timestamp = Get-Date -Format "yyyyMMdd_HHmmss"
                 $backupFile = "backup_$timestamp.sql"
                 Write-Host "正在备份数据库到 $backupFile..." -ForegroundColor Yellow
-                docker-compose exec -T mysql mysqldump -u root -proot123456 meituan_waimai | Out-File -FilePath $backupFile -Encoding UTF8
+                docker-compose exec -T mysql mysqldump -u root -proot123456 foodmind | Out-File -FilePath $backupFile -Encoding UTF8
                 Write-Host "✅ 备份完成: $backupFile" -ForegroundColor Green
                 Read-Host "按回车键继续"
             }

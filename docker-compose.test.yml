@@ -6,7 +6,7 @@ version: '3.8'
 services:
   test:
     build: .
-    container_name: online_ordering_test
+    container_name: foodmind_test
     # 覆盖生产启动脚本，直接运行 pytest
     entrypoint: ["python", "-m", "pytest"]
     command: >
